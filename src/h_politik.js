@@ -33,11 +33,11 @@ function politician(x,y,happy,t){g.save();g.translate(x,y);
  g.restore()}
 function politikScene(){const N=TALK.length;
  const orders=TALK.map(()=>[0,1,2].sort(()=>R()-.5));
- let step=0,phase='ask',said=null,t=0,wait=0,choc=[];
+ let step=0,phase='intro',said=null,t=0,wait=0,choc=[];
  function pick(o){if(phase!=='ask')return;said=o;phase='answer';wait=0;beep(600,.08)}
  function next(){if(phase!=='answer')return;if(said!==0){phase='lost';record('politik',step,true);sad();result(step,false,'Schritt '+(step+1)+' von '+N)}else if(step===N-1){phase='won';wait=0;record('politik',N,true);fanfare();result(N,false,'überzeugt!')}else{step++;phase='ask';said=null}}
  return{
- key(k){if(phase==='ask'&&'123'.includes(k))pick(orders[step][+k-1]);else if(phase==='answer'&&(k===' '||k==='Enter'))next()},
+ key(k){if(phase==='intro'&&(k===' '||k==='Enter')){phase='ask';return}if(phase==='ask'&&'123'.includes(k))pick(orders[step][+k-1]);else if(phase==='answer'&&(k===' '||k==='Enter'))next()},
  draw(dt){t+=dt;wait+=dt;
   // office in the Bundeshaus
   g.fillStyle='#e9dfc9';g.fillRect(0,0,W,H);for(let i=0;i<3;i++){rr(30+i*150,70,120,190,60,'#bfe3f5','#8a7a5a',8);line(90+i*150,80,90+i*150,258,'#8a7a5a',4)}
@@ -49,7 +49,11 @@ function politikScene(){const N=TALK.length;
   face('yaro',70,430,.85);face('mira',150,445,.85);
   if(phase==='won'){if(choc.length<60&&Math.random()<.5)choc.push({x:rnd(0,W),y:40,v:rnd(80,200),r:rnd(-1,1)});for(const c of choc){c.y+=c.v*dt;c.r+=dt*3;g.save();g.translate(c.x,c.y);g.rotate(c.r);rr(-12,-8,24,16,3,'#6b3a1e',INK,1.5);g.fillStyle='#e8413c';g.fillRect(-12,-8,10,16);g.restore()}}
   topbar('Bundeshaus',(step+(phase==='won'?1:0))+' / '+N);
-  if(phase==='ask'){
+  if(phase==='intro'){rr(30,100,420,440,22,'rgba(255,255,255,.97)','#14304a',4);text('Eure Mission',240,138,30,'#e8413c');
+   ['Yaro und Mira wollen, dass alle Kinder','in der Schweiz gratis Schoggi bekommen.','','Das kann nur das Parlament beschliessen.','Überzeugt den Politiker im Bundeshaus,','dass er euer Gesetz vorschlägt!','','Wählt jedes Mal die beste Antwort.','Seid höflich und vernünftig – eine','falsche Antwort, und er schickt euch weg.','Hört gut zu: Seine Antwort verrät,','was er als Nächstes wissen will.'].forEach((l,i)=>text(l,240,180+i*25,16,'#14304a'));
+   rr(170,496,140,26,8,'#6b3a1e',INK,2);g.fillStyle='#e8413c';g.fillRect(170,496,50,26);text('Gratis-Schoggi',255,509,12);
+   button('Los geht’s!',140,560,200,56,()=>{phase='ask'},'#e8413c',24)}
+  else if(phase==='ask'){
    const prev=step?TALK[step-1][0][1]:'Grüessech, ihr zwei! Ich habe nur fünf Minuten Zeit. Was wollt ihr?';
    bubble(prev,150,70,310,16,330);
    rr(0,520,480,200,0,'#14304a');text(WHO[save.who].name+', was sagst du?',240,540,16,'#ffd23f');
