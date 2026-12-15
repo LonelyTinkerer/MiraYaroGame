@@ -1,0 +1,8 @@
+/* ---------- loop ---------- */
+go(titleScene());let last=0;
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;btns=[];scene.draw(dt);if(duo.mode&&duo.inGame){duo.banner=Math.max(0,duo.banner-dt);drawDuo()}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.__t={go,launch,save,duo,result,get scene(){return scene}};
+</script>
+</body>
+</html>

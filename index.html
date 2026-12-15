@@ -249,7 +249,7 @@ const PLACES=[
  {id:'karate',name:'Karate-Dojo',x:95,y:410},
  {id:'velo',name:'Aare-Velo',x:310,y:425},
  {id:'versteck',name:'Versteckis',x:95,y:555},
- {id:'gitarre',name:'Viktoriastr. 44',x:250,y:545},
+ {id:'gitarre',name:'Viktoriastr. 43',x:250,y:545},
  {id:'kajak',name:'Aare-Kajak',x:395,y:575}];
 let mapPos={x:250,y:575};
 function medal(id){const v=save.best[bkey(id)];if(v===undefined)return'Noch nicht gespielt';
@@ -434,7 +434,7 @@ function gitarreScene(){let seq=[],i=0,phase='intro',t=0,wait=1.2,lit=-1,lt=0,re
   else if(phase==='good'){wait-=dt;if(wait<=0)add()}
   // inside the chalet
   g.fillStyle='#d9a066';g.fillRect(0,0,W,H);for(let x=0;x<W;x+=40)line(x,52,x,250,'#b98048',3);rr(330,80,110,90,4,'#bfe3f5','#7a4a2b',6);line(385,80,385,170,'#7a4a2b',4);line(330,125,440,125,'#7a4a2b',4);pine(370,165,.8);
-  text('Viktoriastrasse 44',120,90,16,'#5b2f12');
+  text('Viktoriastrasse 43',120,90,16,'#5b2f12');
   kid('yaro',100,250,.9,0);guitar(120,205,.75,-.35);
   if(save.who==='mira')face('mira',250,170,.6);
   bubble(phase==='show'?'Hör gut zu …':phase==='you'?'Jetzt du! Ton '+(i+1)+' von '+seq.length:phase==='good'?'Super! Noch ein Ton dazu …':phase==='over'?'Oh, falsche Saite!':'Bereit?',190,70,130,15,null);
@@ -498,8 +498,8 @@ function versteckScene(){const WW=900,WH=1200,HS=[[180,'Kirchstrasse'],[560,'Vik
   for(const[y,n]of HS){g.setLineDash([12,12]);line(60,y,860,y,'#fff',2);g.setLineDash([]);text(n,300,y-SW-10,13,'#5b4632','center','#fff')}
   for(const[x,n]of VS){g.save();g.translate(x+SW+10,820);g.rotate(-Math.PI/2);text(n,0,0,13,'#5b4632','center','#fff');g.restore()}
   for(const h of houses){rr(h.x+4,h.y+4,h.w,h.h,4,'rgba(0,0,0,.15)');rr(h.x,h.y,h.w,h.h,4,h.r,INK,2);line(h.x+6,h.y+h.h/2,h.x+h.w-6,h.y+h.h/2,'rgba(0,0,0,.25)',2)}
-  // the chalet at Viktoriastrasse 44 (home base)
-  rr(HOME.x-70,HOME.y-120,140,100,4,'#9fd37a');chalet(HOME.x,HOME.y-8,1.2);rr(HOME.x-26,HOME.y-6,52,16,4,'#fff',INK,1.5);text('Nr. 44',HOME.x,HOME.y+3,11,'#14304a');
+  // the chalet at Viktoriastrasse 43 (home base)
+  rr(HOME.x-70,HOME.y-120,140,100,4,'#9fd37a');chalet(HOME.x,HOME.y-8,1.2);rr(HOME.x-26,HOME.y-6,52,16,4,'#fff',INK,1.5);text('Nr. 43',HOME.x,HOME.y+3,11,'#14304a');
   if(state==='race')ell(HOME.x,HOME.y+12,30+Math.sin(t*8)*4,12,null,'#ffd23f',4);
   const tr=((t*60)%1300)-100;g.save();g.translate(VS[0][0],tr);rr(-14,-50,28,100,8,'#e8413c',INK,2);rr(-10,-40,20,14,3,'#bfe3f5',INK,1.5);rr(-10,20,20,14,3,'#bfe3f5',INK,1.5);text('9',0,0,14);g.restore();
   for(const s of spots){if(checked.has(s)&&s!==hide)circ(s.x+22,s.y-22,9,'#fff',INK,1.5),text('✗',s.x+22,s.y-21,12,'#e8413c');}
@@ -512,7 +512,7 @@ function versteckScene(){const WW=900,WH=1200,HS=[[180,'Kirchstrasse'],[560,'Vik
   topbar('Versteckis','⏱ '+Math.max(0,time).toFixed(0)+' s');
   if(mt>0){mt-=dt;text(msg,240,90,22,'#e8413c','center','#fff')}
   if(state==='seek'&&time<6)text('Halte den Finger, wohin du laufen willst',240,700,15,'#14304a','center','#fff');
-  if(state==='race')text('Lauf zum Chalet, Nr. 44!',240,700,18,'#e8413c','center','#fff');
+  if(state==='race')text('Lauf zum Chalet, Nr. 43!',240,700,18,'#e8413c','center','#fff');
   if(state==='won')panel('Angeschlagen!',['Du warst zuerst zu Hause!',time.toFixed(1)+' Sekunden',rec?'★ Neuer Rekord! ★':'Rekord '+save.best[bkey('versteck')].toFixed(1)+' s'],[['Nochmal',()=>launch('versteck')],['Karte',toMap]]);
   if(state==='lost')panel('Zu langsam!',[WHO[them].name+' war zuerst','beim Chalet und ruft:','«Eins, zwei, drei – frei!»'],[['Nochmal',()=>launch('versteck')],['Karte',toMap]],them)}}}
 
