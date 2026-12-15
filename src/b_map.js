@@ -27,10 +27,11 @@ const PLACES=[
  {id:'velo',name:'Aare-Velo',x:310,y:425},
  {id:'versteck',name:'Versteckis',x:95,y:555},
  {id:'gitarre',name:'Viktoriastr. 43',x:250,y:545},
- {id:'kajak',name:'Aare-Kajak',x:395,y:575}];
+ {id:'kajak',name:'Aare-Kajak',x:395,y:575},
+ {id:'kugel',name:'Gurten-Kugelbahn',x:95,y:640}];
 let mapPos={x:250,y:575};
 function medal(id){const v=save.best[bkey(id)];if(v===undefined)return'Noch nicht gespielt';
- return id==='kajak'?'Rekord '+v.toFixed(1)+' s':id==='karate'?'Rekord '+v+' Punkte':id==='schule'?'Rekord '+v.toFixed(1)+' s':id==='gitarre'?'Rekord '+v+' Töne':id==='versteck'?'Rekord '+v.toFixed(1)+' s':id==='velo'?'Rekord '+v+' Schoggi':id==='resto'?'Rekord '+v+' Sachen':id==='politik'?(v>=7?'Geschafft!':'Bis Schritt '+v):id==='glace'?'Rekord '+v+' Kugeln':''}
+ return id==='kajak'?'Rekord '+v.toFixed(1)+' s':id==='karate'?'Rekord '+v+' Punkte':id==='schule'?'Rekord '+v.toFixed(1)+' s':id==='gitarre'?'Rekord '+v+' Töne':id==='versteck'?'Rekord '+v.toFixed(1)+' s':id==='velo'?'Rekord '+v+' Schoggi':id==='resto'?'Rekord '+v+' Sachen':id==='politik'?(v>=7?'Geschafft!':'Bis Schritt '+v):id==='glace'?'Rekord '+v+' Kugeln':id==='kugel'?'Rekord '+v+' Versuche':''}
 function riverPath(){g.beginPath();g.moveTo(430,740);g.bezierCurveTo(470,560,400,470,460,330);g.bezierCurveTo(500,220,430,140,470,40);g.lineTo(530,40);g.lineTo(530,740);g.closePath()}
 function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
  const to=p=>{target=p;beep(600,.05)};
@@ -72,8 +73,8 @@ function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
   if(duo.mode==='net'){if((sent-=dt)<=0){sent=.1;send('where',{x:me.x,y:me.y})}if(net.pos)kid(other(save.who),net.pos.x+22,net.pos.y,.5,0)}
   kid(save.who,me.x,me.y,.5,target?t*14:0);
   rr(0,0,W,52,0,'#14304a');text(duo.mode?'Zu zweit – wohin?':'Wabern – wohin?',190,27,21);button(duo.mode?'Stopp':'Spieler',390,8,82,36,()=>{leave();duo.mode=null;go(titleScene())},'#2f7fb5',16);
-  text(duo.mode==='net'?'Zusammen! Tippt auf einen Ort':duo.mode==='local'?'Abwechselnd spielen: tippe auf einen Ort':'Tippe auf einen Ort',240,710,14,'#14304a','center','#fff')}}}
-const GAMES={politik:politikScene,glace:glaceScene,schuleLv:schuleScene,resto:restoScene,karate:karateScene,velo:veloScene,versteck:versteckScene,gitarre:gitarreScene,kajak:kajakScene};
+  text(duo.mode==='net'?'Zusammen! Tippt auf einen Ort':duo.mode==='local'?'Abwechselnd spielen: tippe auf einen Ort':'Tippe auf einen Ort',330,710,13,'#14304a','center','#fff')}}}
+const GAMES={politik:politikScene,glace:glaceScene,schuleLv:schuleScene,resto:restoScene,karate:karateScene,velo:veloScene,versteck:versteckScene,gitarre:gitarreScene,kajak:kajakScene,kugel:kugelScene};
 function launch(id,a){if(id==='schule')return go(schuleMenu());
  const seed=Math.random()*1e9|0;
  if(duo.mode==='net'){if(!net.host)return send('req',{game:id,args:a});net.round++;send('start',{game:id,args:a,seed})}
