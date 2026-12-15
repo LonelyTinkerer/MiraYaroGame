@@ -12,8 +12,7 @@ function titleScene(){let t=0;return{draw(dt){t+=dt;bgWabern(t);
  text('YARO & MIRA',240,60,48,'#ffd23f','center','#14304a');text('in Wabern',240,110,30,'#fff','center','#14304a');
  text('Wer spielt heute?',240,185,22,'#14304a','center','#fff');
  ['yaro','mira'].forEach((k,i)=>{const x=130+i*220,sel=save.who===k;rr(x-95,220,190,310,20,sel?'#fff7d1':'rgba(255,255,255,.75)',sel?'#e8413c':'#fff',sel?6:3);
-  kid(k,x,475,1.6,sel?t*7:0);if(k==='yaro')guitar(x+44,400,.7,-1.1);text(WHO[k].name,x,505,26,'#14304a');
-  text(k==='yaro'?'spielt Gitarre':'macht Karate',x,240,15,'#c2571a');
+  kid(k,x,475,1.6,sel?t*7:0);text(WHO[k].name,x,505,26,'#14304a');
   btns.push({x:x-95,y:220,w:190,h:310,fn(){save.who=k;persist()}})});
  button('Alleine',40,575,185,66,()=>{duo.mode=null;leave();go(mapScene())},'#2f7fb5',24);button('Zu zweit',255,575,185,66,()=>go(modeScene()),'#e8413c',24)},
  key(k){if(k==='ArrowLeft')save.who='yaro';if(k==='ArrowRight')save.who='mira';if(k==='Enter'||k===' ')go(mapScene())}}}

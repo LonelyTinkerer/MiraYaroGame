@@ -69,9 +69,9 @@ function karateScene(){const MX=130,GY=560;let objs=[],t=0,spawn=1.6,score=0,liv
   // Mira
   let y=GY,sq=1;if(act==='jump'){const f=at/dur.jump;y=GY-Math.sin(f*Math.PI)*120}
   g.save();if(hurt>0)g.globalAlpha=.5+Math.sin(hurt*40)*.4;
-  if(act==='duck'){g.save();g.translate(MX,GY);g.scale(1,.62);kid('mira',0,0,.9,0,belt[1]);g.restore()}
-  else if(act==='hit'){kid('mira',MX,y,.9,0,belt[1]);g.save();g.translate(MX,y);g.scale(.9,.9);line(10,-48,62,-62,INK,13);line(10,-48,62,-62,'#fafafa',8);circ(64,-62,6,SKIN,INK,2);g.restore();text('Hiya!',MX+70,y-150,22,'#e8413c','center','#fff')}
-  else kid('mira',MX,y,.9,act==='jump'?0:Math.sin(t*3)*.2,belt[1]);
+  if(act==='duck'){g.save();g.translate(MX,GY);g.scale(1,.62);kid(save.who,0,0,.9,0,belt[1]);g.restore()}
+  else if(act==='hit'){kid(save.who,MX,y,.9,0,belt[1]);g.save();g.translate(MX,y);g.scale(.9,.9);line(10,-48,62,-62,INK,13);line(10,-48,62,-62,'#fafafa',8);circ(64,-62,6,SKIN,INK,2);g.restore();text('Hiya!',MX+70,y-150,22,'#e8413c','center','#fff')}
+  else kid(save.who,MX,y,.9,act==='jump'?0:Math.sin(t*3)*.2,belt[1]);
   g.restore();
   for(const o of objs){if(o.ok&&o.k==='board')continue;g.save();g.translate(o.x,0);if(o.ok)g.globalAlpha=.4;
    if(o.k==='low'){g.save();g.translate(0,GY-22);g.rotate(-t*6);circ(0,0,22,'#e8413c',INK,3);line(-22,0,22,0,'#fff',4);line(0,-22,0,22,'#fff',4);g.restore()}
@@ -79,9 +79,9 @@ function karateScene(){const MX=130,GY=560;let objs=[],t=0,spawn=1.6,score=0,liv
    else{rr(-8,GY-112,16,70,3,'#c98d55',INK,3);for(let i=0;i<3;i++)line(-5,GY-100+i*22,5,GY-96+i*22,'#8a5428',2)}
    g.restore()}
   for(const p of parts)rr(p.x,p.y,10,22,2,p.c,INK,1.5);
-  topbar('Karate mit Mira','Punkte '+score);for(let i=0;i<3;i++)text(i<lives?'♥':'♡',30+i*26,75,24,'#e8413c','center','#fff');
+  topbar('Karate mit '+WHO[save.who].name,'Punkte '+score);for(let i=0;i<3;i++)text(i<lives?'♥':'♡',30+i*26,75,24,'#e8413c','center','#fff');
   rr(320,62,150,26,8,'#fff',INK,2);rr(326,68,30,14,3,belt[1],INK,1.5);text(belt[0]+'er Gurt',412,76,14,'#14304a');
   if(state!=='over'){hold('▲ Springen',12,630,146,70,'ArrowUp','#2f9e44',20);hold('▼ Ducken',167,630,146,70,'ArrowDown','#2f7fb5',20);hold('Schlag! ▶',322,630,146,70,'ArrowRight','#e8413c',20)}
   if(ft>0){ft-=dt;text(flash,300,330,30,'#e8413c','center','#fff')}
   if(state==='ready'){text('Ball rollt: springen',240,360,22,'#14304a');text('Sandsack: ducken',240,392,22,'#14304a');text('Brett: Schlag!',240,424,22,'#14304a')}
-  if(state==='over')panel('Osu!',[score+' Punkte',belt[0]+'er Gurt',rec?'★ Neuer Rekord! ★':'Rekord '+save.best[bkey('karate')]],[['Nochmal',()=>launch('karate')],['Karte',toMap]],'mira')}}}
+  if(state==='over')panel('Osu!',[score+' Punkte',belt[0]+'er Gurt',rec?'★ Neuer Rekord! ★':'Rekord '+save.best[bkey('karate')]],[['Nochmal',()=>launch('karate')],['Karte',toMap]])}}}

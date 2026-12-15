@@ -42,8 +42,8 @@ function gitarreScene(){let seq=[],i=0,phase='intro',t=0,wait=1.2,lit=-1,lt=0,re
   // inside the chalet
   g.fillStyle='#d9a066';g.fillRect(0,0,W,H);for(let x=0;x<W;x+=40)line(x,52,x,250,'#b98048',3);rr(330,80,110,90,4,'#bfe3f5','#7a4a2b',6);line(385,80,385,170,'#7a4a2b',4);line(330,125,440,125,'#7a4a2b',4);pine(370,165,.8);
   text('Viktoriastrasse 43',120,90,16,'#5b2f12');
-  kid('yaro',100,250,.9,0);guitar(120,205,.75,-.35);
-  if(save.who==='mira')face('mira',250,170,.6);
+  kid(save.who,100,250,.9,0);guitar(120,205,.75,-.35);
+  face(other(save.who),250,170,.6);
   bubble(phase==='show'?'Hör gut zu …':phase==='you'?'Jetzt du! Ton '+(i+1)+' von '+seq.length:phase==='good'?'Super! Noch ein Ton dazu …':phase==='over'?'Oh, falsche Saite!':'Bereit?',190,70,130,15,null);
   // fretboard
   g.save();if(shake)g.translate(Math.sin(shake*60)*6,0);
@@ -54,5 +54,5 @@ function gitarreScene(){let seq=[],i=0,phase='intro',t=0,wait=1.2,lit=-1,lt=0,re
   g.restore();
   text(phase==='show'?'Schau und hör zu':'Tippe auf die richtige Saite',240,615,18,'#14304a');
   for(let k=0;k<seq.length&&k<20;k++)circ(240-(Math.min(seq.length,20)-1)*11+k*22,650,7,phase==='you'&&k<i?STRC[seq[k]]:'rgba(20,48,74,.25)');
-  topbar('Gitarre mit Yaro','Töne '+seq.length);
-  if(phase==='over'&&shake<=0)panel('Fast!',[(seq.length-1)+' Töne geschafft',rec?'★ Neuer Rekord! ★':'Rekord '+save.best[bkey('gitarre')]+' Töne'],[['Nochmal',()=>launch('gitarre')],['Karte',toMap]],'yaro')}}}
+  topbar('Gitarre mit '+WHO[save.who].name,'Töne '+seq.length);
+  if(phase==='over'&&shake<=0)panel('Fast!',[(seq.length-1)+' Töne geschafft',rec?'★ Neuer Rekord! ★':'Rekord '+save.best[bkey('gitarre')]+' Töne'],[['Nochmal',()=>launch('gitarre')],['Karte',toMap]])}}}
