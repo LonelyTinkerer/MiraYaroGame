@@ -22,15 +22,15 @@ const PLACES=[
  {id:'politik',name:'Bundeshaus',x:150,y:110},
  {id:'pool',name:'Marzili',x:340,y:150},
  {id:'schule',name:'Schulhaus',x:95,y:265},
- {id:'resto',name:'Camping Eichholz',x:330,y:290},
+ {id:'resto',name:'Camping Eichholz',x:330,y:380},
  {id:'karate',name:'Karate-Dojo',x:95,y:410},
- {id:'glace',name:'Gelateria di Berna',x:255,y:380},
+ {id:'glace',name:'Gelateria di Berna',x:335,y:193},
  {id:'velo',name:'Aare-Velo',x:310,y:425},
  {id:'versteck',name:'Versteckis',x:95,y:555},
  {id:'gitarre',name:'Viktoriastr. 43',x:250,y:545},
  {id:'kajak',name:'Aare-Kajak',x:395,y:575},
  {id:'kugel',name:'Gurten-Kugelbahn',x:95,y:640},
- {id:'aare',name:'Dählhölzli',x:405,y:235}];
+ {id:'aare',name:'Dählhölzli',x:405,y:255}];
 let mapPos={x:250,y:575};
 function medal(id){const v=save.best[bkey(id)];if(v===undefined)return'Noch nicht gespielt';
  return id==='kajak'?'Rekord '+v.toFixed(1)+' s':id==='karate'?'Rekord '+v+' Punkte':id==='schule'?'Rekord '+v.toFixed(1)+' s':id==='gitarre'?'Rekord '+v+' Töne':id==='versteck'?'Rekord '+v.toFixed(1)+' s':id==='velo'?'Rekord '+v+' Schoggi':id==='resto'?'Rekord '+v+' Sachen':id==='politik'?(v>=7?'Geschafft!':'Bis Schritt '+v):id==='glace'?'Rekord '+v+' Kugeln':id==='pool'?'Bester Sieg '+poolTxt(v):id==='kugel'?'Rekord '+v+' Versuche':id==='aare'?'Rekord '+v+' Punkte':''}
@@ -57,18 +57,18 @@ function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
   stroke([[200,520],[330,515],[400,520]],'#c8c2b6',9);text('Viktoriastrasse',300,505,11,'#5b4632','center','#fff');
   const house=(x,y)=>{rr(x-9,y,18,13,2,'#e8d5b5',INK,1.2);poly([[x-12,y+1],[x,y-9],[x+12,y+1]],'#b5523a',INK,1.2)};
   for(const[x,y]of[[150,520],[150,480],[240,470],[260,630],[300,640],[230,650],[160,620],[300,480],[140,350],[240,370],[250,330],[240,220]])house(x,y);
-  for(const[x,y]of[[30,330],[25,480],[40,620],[370,380],[380,240],[290,210],[20,180],[400,680],[350,690]])tree(x,y,.9);
+  for(const[x,y]of[[30,330],[25,480],[40,620],[380,240],[290,210],[20,180],[400,680],[350,690]])tree(x,y,.9);
   chalet(250,546,.55);
   // Bundeshaus: dome
   rr(90,90,120,32,2,'#e9dfc9',INK,2);rr(130,72,40,22,2,'#e9dfc9',INK,2);g.beginPath();g.arc(150,72,17,Math.PI,0);g.fillStyle='#4f9a7c';g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();line(150,55,150,46,INK,2);rr(150,44,10,6,1,'#e8413c');for(let i=0;i<6;i++)rr(98+i*18,100,8,14,1,'#8aa7c0',INK,1);
   // Marzili pools, with a water polo ball
   rr(300,118,80,36,8,'#7fd4f0','#fff',3);circ(320+Math.sin(t*2)*10,134,5,'#ff8fb1',INK,1.2);ell(355,133,8,5,'#ffd23f');circ(368,128,5,'#fff',INK,1.2);
-  // Gelateria di Berna: little shop with striped awning and a big cone
-  rr(272,382,34,24,2,'#fff7e8',INK,1.5);for(let i=0;i<6;i++)rr(268+i*7,374,7,9,0,i%2?'#fff':'#2f9e44');rr(268,374,42,9,2,null,INK,1.2);rr(284,394,10,12,1,'#6b4429');poly([[312,384],[322,384],[317,402]],'#e0a35a',INK,1.2);circ(317,380,6,'#ff9fc0',INK,1.2);
+  // Gelateria di Berna: little shop with striped awning and a big cone, right next to the Marzili pools
+  g.save();g.translate(118,-262);rr(272,382,34,24,2,'#fff7e8',INK,1.5);for(let i=0;i<6;i++)rr(268+i*7,374,7,9,0,i%2?'#fff':'#2f9e44');rr(268,374,42,9,2,null,INK,1.2);rr(284,394,10,12,1,'#6b4429');poly([[312,384],[322,384],[317,402]],'#e0a35a',INK,1.2);circ(317,380,6,'#ff9fc0',INK,1.2);g.restore();
   // school
   rr(68,230,56,36,3,'#f0c87a',INK,2);poly([[62,232],[96,212],[130,232]],'#b5523a',INK,2);circ(96,224,5,'#fff',INK,1.5);for(let i=0;i<3;i++)rr(74+i*16,240,10,10,1,'#bfe3f5',INK,1);
   // Eichholz camping: tents and a restaurant
-  poly([[300,268],[314,248],[328,268]],'#e8413c',INK,1.5);poly([[338,272],[350,254],[362,272]],'#ffd23f',INK,1.5);rr(368,248,30,22,2,'#c98d55',INK,1.5);poly([[364,250],[383,238],[402,250]],'#7a3b22',INK,1.5);
+  g.save();g.translate(0,137);poly([[300,268],[314,248],[328,268]],'#e8413c',INK,1.5);poly([[338,272],[350,254],[362,272]],'#ffd23f',INK,1.5);rr(368,248,30,22,2,'#c98d55',INK,1.5);poly([[364,250],[383,238],[402,250]],'#7a3b22',INK,1.5);g.restore();
   // Tierpark Dählhölzli across the Aare: gate, bear, little boat
   rr(446,196,30,22,3,'#bfe3a0','#8a5428',2);bear(461,206,.7);rr(441,222,40,5,2,'#c98d55',INK,1.5);ell(462,255,22,7,'#c98d55',INK,2);rr(452,245,10,8,2,'#ff8fb1',INK,1.2);
   // dojo
