@@ -109,4 +109,4 @@ function glaceScene(){const R=26,BASE=600;let stack=[],cur=null,state='play',t=0
   text(state==='play'?(cur?cur.c[1]:''):'',240,80,18,'#14304a','center','#fff');
   if(ft>0){ft-=dt;text(flash,240,130,28,'#e8413c','center','#fff')}
   if(stack.length===0&&state==='play')text('Tippen = Kugel fallen lassen',240,160,20,'#14304a','center','#fff');
-  if(state==='fall'&&wait>1.8)panel('Platsch!',['Der Turm ist umgefallen!',fall.i+' Kugeln hielten',save.best[bkey('glace')]!==undefined?'Rekord '+save.best[bkey('glace')]+' Kugeln':''],[['Nochmal',()=>launch('glace')],['Zurück',()=>go(gelateriaMenu())]])}}}
+  if(state==='fall'&&wait>1.8)panel('Platsch!',['Der Turm ist umgefallen!',fall.i+' Kugeln hielten',save.best[bkey('glace')]!==undefined?'Rekord '+save.best[bkey('glace')]+' Kugeln':''],[['Nochmal',()=>launch('glace')],['Karte',toMap]])}}}

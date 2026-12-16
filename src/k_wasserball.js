@@ -1,16 +1,5 @@
 
-/* ---------- 12. Gelateria di Berna (Marzili): pick ice cream tower or water polo ---------- */
-function gelateriaMenu(){let t=0;
- function card(y,col,title,lines,draw,fn){rr(40,y,400,200,20,'rgba(255,255,255,.94)',col,5);text(title,300,y+40,26,col);lines.forEach((l,i)=>text(l,300,y+82+i*24,15,'#14304a'));draw(110,y+100);button('Spielen ▶',220,y+136,170,48,fn,col,20);btns.push({x:40,y,w:400,h:130,fn})}
- return{draw(dt){t+=dt;
-  g.fillStyle='#9fd8f5';g.fillRect(0,0,W,H);g.fillStyle='#d9ecf2';g.fillRect(0,560,W,H);rr(20,600,440,90,14,'#45c1ec','#fff',6);
-  for(let i=0;i<6;i++)stroke([[40+i*72+Math.sin(t+i)*6,645],[70+i*72+Math.sin(t+i)*6,645]],'rgba(255,255,255,.6)',3);
-  // the gelateria: striped awning
-  rr(120,70,240,46,6,'#fff7e8',INK,2.5);for(let i=0;i<8;i++)rr(120+i*30,70,15,46,0,i%2?'#fff':'#2f9e44');rr(120,70,240,46,6,null,INK,2.5);
-  text('Gelateria di Berna',240,93,22,'#e8413c','center','#fff');text('im Marzili',240,132,15,'#14304a','center','#fff');
-  card(160,'#e8413c','Glace-Turm',['Staple Kugel auf Kugel,','so hoch du kannst!',save.best[bkey('glace')]!==undefined?'Rekord '+save.best[bkey('glace')]+' Kugeln':''],(x,y)=>{poly([[x-20,y+10],[x+20,y+10],[x,y+60]],'#e0a35a',INK,2.5);circ(x,y-6,18,'#ff9fc0',INK,2);circ(x-4,y-36,16,'#f6e7c1',INK,2);circ(x+2,y-62,14,'#7a4a2b',INK,2)},()=>launch('glace'));
-  card(380,'#2f7fb5','Wasserball',[WHO[save.who].name+' gegen '+WHO[other(save.who)].name,'im Marzili-Bad. Wer hat zuerst 7?',save.best[bkey('pool')]!==undefined?'Bester Sieg '+poolTxt(save.best[bkey('pool')]):''],(x,y)=>{rr(x-50,y-50,100,80,14,'#39a9dc','#fff',4);circ(x,y-10,22,'#fff',INK,2.5);[['#e8413c',0],['#ffd23f',2.1],['#2f7fb5',4.2]].forEach(([c,a])=>{g.beginPath();g.moveTo(x,y-10);g.arc(x,y-10,21,a+t*2,a+t*2+1.05);g.fillStyle=c;g.fill()})},()=>launch('pool'));
-  kid(save.who,420,710,.55,0);topbar('Gelateria di Berna')}}}
+/* ---------- 12. Marzili: water polo ---------- */
 const poolTxt=v=>'7 : '+(7-v); // best = biggest win margin
 
 /* ---------- water polo pong in the Marzili pool (from the Skigame) ---------- */
@@ -39,4 +28,4 @@ function poolScene(){const WIN=7,PW=96,me={x:240},op={x:240};let ball={x:240,y:3
   circ(ball.x,ball.y,18,'#fff',INK,2.5);[['#e8413c',0],['#ffd23f',2.1],['#2f7fb5',4.2]].forEach(([c,a])=>{g.beginPath();g.moveTo(ball.x,ball.y);g.arc(ball.x,ball.y,17,a+T*4,a+T*4+1.05);g.fillStyle=c;g.fill()});
   topbar('Wasserball im Marzili','bis '+WIN);
   if(wait>0&&won===null&&sc[0]+sc[1]===0)text('Finger ziehen = schwimmen',240,480,20,'#fff','center','#14304a');
-  if(won!==null&&done>.8)panel(won?WHO[other(save.who)].name+' gewinnt!':'Du gewinnst!',[sc[0]+' : '+sc[1],won?'Nächstes Mal klappt’s!':rec?'★ Bester Sieg! ★':'Was für ein Match!'],[['Nochmal',()=>launch('pool')],['Zurück',()=>go(gelateriaMenu())]])}}}
+  if(won!==null&&done>.8)panel(won?WHO[other(save.who)].name+' gewinnt!':'Du gewinnst!',[sc[0]+' : '+sc[1],won?'Nächstes Mal klappt’s!':rec?'★ Bester Sieg! ★':'Was für ein Match!'],[['Nochmal',()=>launch('pool')],['Karte',toMap]])}}}
