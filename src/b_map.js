@@ -20,7 +20,7 @@ function titleScene(){let t=0;return{draw(dt){t+=dt;bgWabern(t);
 /* ---------- map of Wabern ---------- */
 const PLACES=[
  {id:'politik',name:'Bundeshaus',x:150,y:110},
- {id:'glace',name:'Marzili',x:340,y:150},
+ {id:'gelateria',name:'Gelateria di Berna',x:340,y:150},
  {id:'schule',name:'Schulhaus',x:95,y:265},
  {id:'resto',name:'Camping Eichholz',x:330,y:290},
  {id:'karate',name:'Karate-Dojo',x:95,y:410},
@@ -31,8 +31,8 @@ const PLACES=[
  {id:'kugel',name:'Gurten-Kugelbahn',x:95,y:640},
  {id:'aare',name:'Dählhölzli',x:405,y:235}];
 let mapPos={x:250,y:575};
-function medal(id){const v=save.best[bkey(id)];if(v===undefined)return'Noch nicht gespielt';
- return id==='kajak'?'Rekord '+v.toFixed(1)+' s':id==='karate'?'Rekord '+v+' Punkte':id==='schule'?'Rekord '+v.toFixed(1)+' s':id==='gitarre'?'Rekord '+v+' Töne':id==='versteck'?'Rekord '+v.toFixed(1)+' s':id==='velo'?'Rekord '+v+' Schoggi':id==='resto'?'Rekord '+v+' Sachen':id==='politik'?(v>=7?'Geschafft!':'Bis Schritt '+v):id==='glace'?'Rekord '+v+' Kugeln':id==='kugel'?'Rekord '+v+' Versuche':id==='aare'?'Rekord '+v+' Punkte':''}
+function medal(id){if(id==='gelateria')return'Glace & Wasserball';const v=save.best[bkey(id)];if(v===undefined)return'Noch nicht gespielt';
+ return id==='kajak'?'Rekord '+v.toFixed(1)+' s':id==='karate'?'Rekord '+v+' Punkte':id==='schule'?'Rekord '+v.toFixed(1)+' s':id==='gitarre'?'Rekord '+v+' Töne':id==='versteck'?'Rekord '+v.toFixed(1)+' s':id==='velo'?'Rekord '+v+' Schoggi':id==='resto'?'Rekord '+v+' Sachen':id==='politik'?(v>=7?'Geschafft!':'Bis Schritt '+v):id==='kugel'?'Rekord '+v+' Versuche':id==='aare'?'Rekord '+v+' Punkte':''}
 function riverPath(){g.beginPath();g.moveTo(430,740);g.bezierCurveTo(470,560,400,470,460,330);g.bezierCurveTo(500,220,430,140,470,40);g.lineTo(530,40);g.lineTo(530,740);g.closePath()}
 function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
  const to=p=>{target=p;beep(600,.05)};
@@ -60,8 +60,8 @@ function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
   chalet(250,546,.55);
   // Bundeshaus: dome
   rr(90,90,120,32,2,'#e9dfc9',INK,2);rr(130,72,40,22,2,'#e9dfc9',INK,2);g.beginPath();g.arc(150,72,17,Math.PI,0);g.fillStyle='#4f9a7c';g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();line(150,55,150,46,INK,2);rr(150,44,10,6,1,'#e8413c');for(let i=0;i<6;i++)rr(98+i*18,100,8,14,1,'#8aa7c0',INK,1);
-  // Marzili pools
-  rr(300,118,80,36,8,'#7fd4f0','#fff',3);circ(320+Math.sin(t*2)*10,134,5,'#ff8fb1',INK,1.2);ell(355,133,8,5,'#ffd23f');
+  // Marzili pools with the Gelateria di Berna
+  rr(300,118,80,36,8,'#7fd4f0','#fff',3);rr(386,122,26,20,2,'#fff7e8',INK,1.2);for(let i=0;i<4;i++)rr(386+i*6.5,116,3.25,8,0,'#2f9e44');circ(399,113,4,'#ff9fc0',INK,1);circ(320+Math.sin(t*2)*10,134,5,'#ff8fb1',INK,1.2);ell(355,133,8,5,'#ffd23f');
   // school
   rr(68,230,56,36,3,'#f0c87a',INK,2);poly([[62,232],[96,212],[130,232]],'#b5523a',INK,2);circ(96,224,5,'#fff',INK,1.5);for(let i=0;i<3;i++)rr(74+i*16,240,10,10,1,'#bfe3f5',INK,1);
   // Eichholz camping: tents and a restaurant
@@ -71,14 +71,14 @@ function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
   // dojo
   rr(68,380,56,30,2,'#fafafa',INK,2);poly([[60,384],[96,362],[132,384]],'#2b2b31',INK,2);text('空手',96,396,11,'#e8413c');
   // places
-  PLACES.forEach(p=>{const y=p.y+30;rr(p.x-72,y,144,40,10,'#fff','#14304a',2.5);text(p.name,p.x,y+14,15,'#14304a');text(medal(p.id),p.x,y+30,11,'#c2571a');btns.push({x:p.x-72,y:p.y-34,w:144,h:104,fn:()=>to(p)})});
+  PLACES.forEach(p=>{const y=p.y+30;g.font='900 15px "Trebuchet MS",sans-serif';const bw=Math.max(144,g.measureText(p.name).width+16);rr(p.x-bw/2,y,bw,40,10,'#fff','#14304a',2.5);text(p.name,p.x,y+14,15,'#14304a');text(medal(p.id),p.x,y+30,11,'#c2571a');btns.push({x:p.x-72,y:p.y-34,w:144,h:104,fn:()=>to(p)})});
   if(target){const dx=target.x-me.x,dy=target.y+26-me.y,d=Math.hypot(dx,dy),s=280*dt;if(d<=s){mapPos={x:target.x,y:target.y+26};const id=target.id;target=null;launch(id);return}me.x+=dx/d*s;me.y+=dy/d*s}
   if(duo.mode==='net'){if((sent-=dt)<=0){sent=.1;send('where',{x:me.x,y:me.y})}if(net.pos)kid(other(save.who),net.pos.x+22,net.pos.y,.5,0)}
   kid(save.who,me.x,me.y,.5,target?t*14:0);
   rr(0,0,W,52,0,'#14304a');text(duo.mode?'Zu zweit – wohin?':'Wabern – wohin?',190,27,21);button(duo.mode?'Stopp':'Spieler',390,8,82,36,()=>{leave();duo.mode=null;go(titleScene())},'#2f7fb5',16);
   text(duo.mode==='net'?'Zusammen! Tippt auf einen Ort':duo.mode==='local'?'Abwechselnd spielen: tippe auf einen Ort':'Tippe auf einen Ort',330,710,13,'#14304a','center','#fff')}}}
-const GAMES={politik:politikScene,glace:glaceScene,schuleLv:schuleScene,resto:restoScene,karate:karateScene,velo:veloScene,versteck:versteckScene,gitarre:gitarreScene,kajak:kajakScene,kugel:kugelScene,aare:aareScene};
-function launch(id,a){if(id==='schule')return go(schuleMenu());
+const GAMES={politik:politikScene,glace:glaceScene,pool:poolScene,schuleLv:schuleScene,resto:restoScene,karate:karateScene,velo:veloScene,versteck:versteckScene,gitarre:gitarreScene,kajak:kajakScene,kugel:kugelScene,aare:aareScene};
+function launch(id,a){if(id==='schule')return go(schuleMenu());if(id==='gelateria')return go(gelateriaMenu());
  const seed=Math.random()*1e9|0;
  if(duo.mode==='net'){if(!net.host)return send('req',{game:id,args:a});net.round++;send('start',{game:id,args:a,seed})}
  if(duo.mode==='local')duo.p1=save.who;
