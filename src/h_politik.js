@@ -65,7 +65,7 @@ function politikScene(){const N=TALK.length;
    if(phase==='lost'){text('Das war wohl nichts …',240,600,20,'#fff','center','#14304a');button('Von vorne',60,640,200,52,()=>launch('politik'),'#e8413c',22);button('Karte',280,640,140,52,toMap,'#2f7fb5',20)}
    if(phase==='won'&&wait>3.5)panel('Gratis-Schoggi!',['Das Parlament sagt Ja!','Schoggi für alle Kinder','in der ganzen Schweiz!'],[['Nochmal',()=>launch('politik')],['Karte',toMap]])}}}}
 
-/* ---------- 9. Marzili: tower of ice cream scoops ---------- */
+/* ---------- 9. Gelateria di Berna (Marzili): tower of ice cream scoops ---------- */
 const FLAV=[['#ff9fc0','Erdbeer'],['#f6e7c1','Vanille'],['#7a4a2b','Schoggi'],['#a8e07a','Pistazie'],['#ffd23f','Mango'],['#c9a0ff','Heidelbeer'],['#fff','Stracciatella']];
 function glaceScene(){const R=26,BASE=600;let stack=[],cur=null,state='play',t=0,swing=0,sp=1.6,cam=0,fall=null,wait=0,rec=false,sway=0,sv=0,flash='',ft=0;
  const newScoop=()=>{cur={c:FLAV[RNG()*FLAV.length|0],y:0}};newScoop();
@@ -91,7 +91,7 @@ function glaceScene(){const R=26,BASE=600;let stack=[],cur=null,state='play',t=0
   rr(150,190,180,60,3,'#e9dfc9',INK,2);rr(215,160,50,34,3,'#e9dfc9',INK,2);g.beginPath();g.arc(240,160,24,Math.PI,0);g.fillStyle='#4f9a7c';g.fill();g.strokeStyle=INK;g.stroke();for(let i=0;i<7;i++)rr(160+i*24,205,12,26,2,'#8aa7c0',INK,1);
   g.fillStyle='#4fb0d6';g.fillRect(0,400,W,40);g.fillStyle='#d9ecf2';g.fillRect(0,440,W,H);rr(20,470,440,120,14,'#45c1ec','#fff',6);for(let i=0;i<6;i++)stroke([[40+i*72+Math.sin(t+i)*6,520],[70+i*72+Math.sin(t+i)*6,520]],'rgba(255,255,255,.6)',3);
   for(let i=0;i<5;i++){const x=40+i*90;rr(x,600,60,20,4,['#e8413c','#ffd23f','#2f7fb5','#2f9e44','#ff9fc0'][i],INK,1.5)}
-  text('Marzili',400,455,18,'#2b6a8a','center','#fff');
+  rr(318,436,150,30,6,'#fff7e8',INK,2);text('Gelateria di Berna',393,452,14,'#e8413c');
   g.restore();
   g.save();g.translate(0,cam);
   // cone held by the kid
@@ -105,7 +105,7 @@ function glaceScene(){const R=26,BASE=600;let stack=[],cur=null,state='play',t=0
    if(!cur.falling){line(sx,sy-R-40,sx,sy-R+4,'#9aa4ad',5);ell(sx,sy-R+2,16,6,'#9aa4ad',INK,1.5)}
    circ(sx,sy,R,cur.c[0],INK,2.5);ell(sx-8,sy-9,7,4,'rgba(255,255,255,.5)')}
   g.restore();
-  topbar('Glace-Turm im Marzili','Kugeln '+stack.length);
+  topbar('Gelateria di Berna','Kugeln '+stack.length);
   text(state==='play'?(cur?cur.c[1]:''):'',240,80,18,'#14304a','center','#fff');
   if(ft>0){ft-=dt;text(flash,240,130,28,'#e8413c','center','#fff')}
   if(stack.length===0&&state==='play')text('Tippen = Kugel fallen lassen',240,160,20,'#14304a','center','#fff');

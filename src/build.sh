@@ -1,2 +1,2 @@
-cd "$(dirname "$0")" && { cat head.html peer.html matter.html; echo '<script>'; cat a_core.js a2_duo.js b_map.js c_kajak.js d_schule.js e_versteck.js f_velo.js g_resto.js h_politik.js i_kugel.js j_aare.js; echo; cat tail.html; } > ../index.html && node -e "
+cd "$(dirname "$0")" && { cat head.html peer.html matter.html; echo '<script>'; cat a_core.js a2_duo.js b_map.js c_kajak.js d_schule.js e_versteck.js f_velo.js g_resto.js h_politik.js i_kugel.js j_aare.js k_wasserball.js; echo; cat tail.html; } > ../index.html && node -e "
 const s=require('fs').readFileSync('../index.html','utf8');const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];m.forEach((x,i)=>{try{new Function(x[1])}catch(e){console.log('script',i,e.message)}});console.log('syntax ok',m.length)"

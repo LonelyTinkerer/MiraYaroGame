@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yaro &amp; Mira in Wabern</title>
-<meta name="claude:search" content="A family arcade game with eleven mini-games set in a comic Swiss village by a river. Players pick one of two kids, walk around a village map and play kayak slalom, karate jumps, mental arithmetic, a guitar melody memory game, hide and seek, a bike ride, a dish balancing game, a debate with a politician, an ice cream tower, a marble run with fourteen levels and a Frogger-style crossing of the river by hopping on air mattresses and boats. Works with touch or keyboard.">
+<meta name="claude:search" content="A family arcade game with twelve mini-games set in a comic Swiss village by a river. Players pick one of two kids, walk around a village map and play kayak slalom, karate jumps, mental arithmetic, a guitar melody memory game, hide and seek, a bike ride, a dish balancing game, a debate with a politician, an ice cream tower, water polo in a pool, a marble run with fourteen levels and a Frogger-style crossing of the river by hopping on air mattresses and boats. Works with touch or keyboard.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -242,10 +242,11 @@ function titleScene(){let t=0;return{draw(dt){t+=dt;bgWabern(t);
 /* ---------- map of Wabern ---------- */
 const PLACES=[
  {id:'politik',name:'Bundeshaus',x:150,y:110},
- {id:'glace',name:'Marzili',x:340,y:150},
+ {id:'pool',name:'Marzili',x:340,y:150},
  {id:'schule',name:'Schulhaus',x:95,y:265},
  {id:'resto',name:'Camping Eichholz',x:330,y:290},
  {id:'karate',name:'Karate-Dojo',x:95,y:410},
+ {id:'glace',name:'Gelateria di Berna',x:255,y:380},
  {id:'velo',name:'Aare-Velo',x:310,y:425},
  {id:'versteck',name:'Versteckis',x:95,y:555},
  {id:'gitarre',name:'Viktoriastr. 43',x:250,y:545},
@@ -254,7 +255,7 @@ const PLACES=[
  {id:'aare',name:'Dählhölzli',x:405,y:235}];
 let mapPos={x:250,y:575};
 function medal(id){const v=save.best[bkey(id)];if(v===undefined)return'Noch nicht gespielt';
- return id==='kajak'?'Rekord '+v.toFixed(1)+' s':id==='karate'?'Rekord '+v+' Punkte':id==='schule'?'Rekord '+v.toFixed(1)+' s':id==='gitarre'?'Rekord '+v+' Töne':id==='versteck'?'Rekord '+v.toFixed(1)+' s':id==='velo'?'Rekord '+v+' Schoggi':id==='resto'?'Rekord '+v+' Sachen':id==='politik'?(v>=7?'Geschafft!':'Bis Schritt '+v):id==='glace'?'Rekord '+v+' Kugeln':id==='kugel'?'Rekord '+v+' Versuche':id==='aare'?'Rekord '+v+' Punkte':''}
+ return id==='kajak'?'Rekord '+v.toFixed(1)+' s':id==='karate'?'Rekord '+v+' Punkte':id==='schule'?'Rekord '+v.toFixed(1)+' s':id==='gitarre'?'Rekord '+v+' Töne':id==='versteck'?'Rekord '+v.toFixed(1)+' s':id==='velo'?'Rekord '+v+' Schoggi':id==='resto'?'Rekord '+v+' Sachen':id==='politik'?(v>=7?'Geschafft!':'Bis Schritt '+v):id==='glace'?'Rekord '+v+' Kugeln':id==='pool'?'Bester Sieg '+poolTxt(v):id==='kugel'?'Rekord '+v+' Versuche':id==='aare'?'Rekord '+v+' Punkte':''}
 function riverPath(){g.beginPath();g.moveTo(430,740);g.bezierCurveTo(470,560,400,470,460,330);g.bezierCurveTo(500,220,430,140,470,40);g.lineTo(530,40);g.lineTo(530,740);g.closePath()}
 function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
  const to=p=>{target=p;beep(600,.05)};
@@ -282,8 +283,10 @@ function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
   chalet(250,546,.55);
   // Bundeshaus: dome
   rr(90,90,120,32,2,'#e9dfc9',INK,2);rr(130,72,40,22,2,'#e9dfc9',INK,2);g.beginPath();g.arc(150,72,17,Math.PI,0);g.fillStyle='#4f9a7c';g.fill();g.strokeStyle=INK;g.lineWidth=2;g.stroke();line(150,55,150,46,INK,2);rr(150,44,10,6,1,'#e8413c');for(let i=0;i<6;i++)rr(98+i*18,100,8,14,1,'#8aa7c0',INK,1);
-  // Marzili pools
-  rr(300,118,80,36,8,'#7fd4f0','#fff',3);circ(320+Math.sin(t*2)*10,134,5,'#ff8fb1',INK,1.2);ell(355,133,8,5,'#ffd23f');
+  // Marzili pools, with a water polo ball
+  rr(300,118,80,36,8,'#7fd4f0','#fff',3);circ(320+Math.sin(t*2)*10,134,5,'#ff8fb1',INK,1.2);ell(355,133,8,5,'#ffd23f');circ(368,128,5,'#fff',INK,1.2);
+  // Gelateria di Berna: little shop with striped awning and a big cone
+  rr(272,382,34,24,2,'#fff7e8',INK,1.5);for(let i=0;i<6;i++)rr(268+i*7,374,7,9,0,i%2?'#fff':'#2f9e44');rr(268,374,42,9,2,null,INK,1.2);rr(284,394,10,12,1,'#6b4429');poly([[312,384],[322,384],[317,402]],'#e0a35a',INK,1.2);circ(317,380,6,'#ff9fc0',INK,1.2);
   // school
   rr(68,230,56,36,3,'#f0c87a',INK,2);poly([[62,232],[96,212],[130,232]],'#b5523a',INK,2);circ(96,224,5,'#fff',INK,1.5);for(let i=0;i<3;i++)rr(74+i*16,240,10,10,1,'#bfe3f5',INK,1);
   // Eichholz camping: tents and a restaurant
@@ -293,13 +296,14 @@ function mapScene(){let target=null,t=0,me=mapPos,sent=0;duo.inGame=false;
   // dojo
   rr(68,380,56,30,2,'#fafafa',INK,2);poly([[60,384],[96,362],[132,384]],'#2b2b31',INK,2);text('空手',96,396,11,'#e8413c');
   // places
-  PLACES.forEach(p=>{const y=p.y+30;rr(p.x-72,y,144,40,10,'#fff','#14304a',2.5);text(p.name,p.x,y+14,15,'#14304a');text(medal(p.id),p.x,y+30,11,'#c2571a');btns.push({x:p.x-72,y:p.y-34,w:144,h:104,fn:()=>to(p)})});
+  PLACES.forEach(p=>{const y=p.y+30;g.font='900 15px "Trebuchet MS",sans-serif';const bw=Math.max(144,g.measureText(p.name).width+16);rr(p.x-bw/2,y,bw,40,10,'#fff','#14304a',2.5);text(p.name,p.x,y+14,15,'#14304a');text(medal(p.id),p.x,y+30,11,'#c2571a');btns.push({x:p.x-72,y:p.y-34,w:144,h:104,fn:()=>to(p)});p.bw=bw});
+  PLACES.forEach(p=>btns.push({x:p.x-p.bw/2,y:p.y+30,w:p.bw,h:40,fn:()=>to(p)})); // the labels themselves win over neighbouring tap areas
   if(target){const dx=target.x-me.x,dy=target.y+26-me.y,d=Math.hypot(dx,dy),s=280*dt;if(d<=s){mapPos={x:target.x,y:target.y+26};const id=target.id;target=null;launch(id);return}me.x+=dx/d*s;me.y+=dy/d*s}
   if(duo.mode==='net'){if((sent-=dt)<=0){sent=.1;send('where',{x:me.x,y:me.y})}if(net.pos)kid(other(save.who),net.pos.x+22,net.pos.y,.5,0)}
   kid(save.who,me.x,me.y,.5,target?t*14:0);
   rr(0,0,W,52,0,'#14304a');text(duo.mode?'Zu zweit – wohin?':'Wabern – wohin?',190,27,21);button(duo.mode?'Stopp':'Spieler',390,8,82,36,()=>{leave();duo.mode=null;go(titleScene())},'#2f7fb5',16);
   text(duo.mode==='net'?'Zusammen! Tippt auf einen Ort':duo.mode==='local'?'Abwechselnd spielen: tippe auf einen Ort':'Tippe auf einen Ort',330,710,13,'#14304a','center','#fff')}}}
-const GAMES={politik:politikScene,glace:glaceScene,schuleLv:schuleScene,resto:restoScene,karate:karateScene,velo:veloScene,versteck:versteckScene,gitarre:gitarreScene,kajak:kajakScene,kugel:kugelScene,aare:aareScene};
+const GAMES={politik:politikScene,glace:glaceScene,pool:poolScene,schuleLv:schuleScene,resto:restoScene,karate:karateScene,velo:veloScene,versteck:versteckScene,gitarre:gitarreScene,kajak:kajakScene,kugel:kugelScene,aare:aareScene};
 function launch(id,a){if(id==='schule')return go(schuleMenu());
  const seed=Math.random()*1e9|0;
  if(duo.mode==='net'){if(!net.host)return send('req',{game:id,args:a});net.round++;send('start',{game:id,args:a,seed})}
@@ -704,7 +708,7 @@ function politikScene(){const N=TALK.length;
    if(phase==='lost'){text('Das war wohl nichts …',240,600,20,'#fff','center','#14304a');button('Von vorne',60,640,200,52,()=>launch('politik'),'#e8413c',22);button('Karte',280,640,140,52,toMap,'#2f7fb5',20)}
    if(phase==='won'&&wait>3.5)panel('Gratis-Schoggi!',['Das Parlament sagt Ja!','Schoggi für alle Kinder','in der ganzen Schweiz!'],[['Nochmal',()=>launch('politik')],['Karte',toMap]])}}}}
 
-/* ---------- 9. Marzili: tower of ice cream scoops ---------- */
+/* ---------- 9. Gelateria di Berna (Marzili): tower of ice cream scoops ---------- */
 const FLAV=[['#ff9fc0','Erdbeer'],['#f6e7c1','Vanille'],['#7a4a2b','Schoggi'],['#a8e07a','Pistazie'],['#ffd23f','Mango'],['#c9a0ff','Heidelbeer'],['#fff','Stracciatella']];
 function glaceScene(){const R=26,BASE=600;let stack=[],cur=null,state='play',t=0,swing=0,sp=1.6,cam=0,fall=null,wait=0,rec=false,sway=0,sv=0,flash='',ft=0;
  const newScoop=()=>{cur={c:FLAV[RNG()*FLAV.length|0],y:0}};newScoop();
@@ -730,7 +734,7 @@ function glaceScene(){const R=26,BASE=600;let stack=[],cur=null,state='play',t=0
   rr(150,190,180,60,3,'#e9dfc9',INK,2);rr(215,160,50,34,3,'#e9dfc9',INK,2);g.beginPath();g.arc(240,160,24,Math.PI,0);g.fillStyle='#4f9a7c';g.fill();g.strokeStyle=INK;g.stroke();for(let i=0;i<7;i++)rr(160+i*24,205,12,26,2,'#8aa7c0',INK,1);
   g.fillStyle='#4fb0d6';g.fillRect(0,400,W,40);g.fillStyle='#d9ecf2';g.fillRect(0,440,W,H);rr(20,470,440,120,14,'#45c1ec','#fff',6);for(let i=0;i<6;i++)stroke([[40+i*72+Math.sin(t+i)*6,520],[70+i*72+Math.sin(t+i)*6,520]],'rgba(255,255,255,.6)',3);
   for(let i=0;i<5;i++){const x=40+i*90;rr(x,600,60,20,4,['#e8413c','#ffd23f','#2f7fb5','#2f9e44','#ff9fc0'][i],INK,1.5)}
-  text('Marzili',400,455,18,'#2b6a8a','center','#fff');
+  rr(318,436,150,30,6,'#fff7e8',INK,2);text('Gelateria di Berna',393,452,14,'#e8413c');
   g.restore();
   g.save();g.translate(0,cam);
   // cone held by the kid
@@ -744,7 +748,7 @@ function glaceScene(){const R=26,BASE=600;let stack=[],cur=null,state='play',t=0
    if(!cur.falling){line(sx,sy-R-40,sx,sy-R+4,'#9aa4ad',5);ell(sx,sy-R+2,16,6,'#9aa4ad',INK,1.5)}
    circ(sx,sy,R,cur.c[0],INK,2.5);ell(sx-8,sy-9,7,4,'rgba(255,255,255,.5)')}
   g.restore();
-  topbar('Glace-Turm im Marzili','Kugeln '+stack.length);
+  topbar('Gelateria di Berna','Kugeln '+stack.length);
   text(state==='play'?(cur?cur.c[1]:''):'',240,80,18,'#14304a','center','#fff');
   if(ft>0){ft-=dt;text(flash,240,130,28,'#e8413c','center','#fff')}
   if(stack.length===0&&state==='play')text('Tippen = Kugel fallen lassen',240,160,20,'#14304a','center','#fff');
@@ -920,6 +924,37 @@ function boat(x,cy,w,occ,t,k){const L=w-4,X=x+2,h=17;
  const b=Math.sin(t*3+k)*1.2;
  [[.33,'#2f7fb5'],[.67,'#ffd23f']].forEach(([f,c])=>{const bx=X+L*f;rr(bx-7,cy-8+b,14,16,5,c,INK,2);circ(bx,cy-12+b,6.5,SKIN,INK,2);ell(bx,cy-16+b,11,3.2,'#f6d155',INK,1.5);rr(bx-5,cy-21+b,10,6,2,'#f6d155',INK,1.5)});
  circ(X+L/2,cy,8,'#fff',INK,2);circ(X+L/2,cy,5.5,'#e8413c');rr(X+L/2-4,cy-1.5,8,3,1,'#fff')}
+
+/* ---------- 12. Marzili: water polo ---------- */
+const poolTxt=v=>'7 : '+(7-v); // best = biggest win margin
+
+/* ---------- water polo pong in the Marzili pool (from the Skigame) ---------- */
+function poolScene(){const WIN=7,PW=96,me={x:240},op={x:240};let ball={x:240,y:370,vx:0,vy:0},sc=[0,0],wait=1.5,dir=1,tx=null,T=0,won=null,done=0,rec=false;
+ function serve(){ball={x:240,y:370,vx:(RNG()-.5)*260,vy:260*dir}}
+ function point(i){sc[i]++;beep(i?160:900,.2);dir=i?1:-1;wait=1.2;ball={x:240,y:370,vx:0,vy:0};
+  if(sc[i]>=WIN){won=i;if(!i){fanfare();rec=record('pool',sc[0]-sc[1],true)}else sad();result(sc[0]-sc[1],false,sc[0]+' : '+sc[1])}}
+ function swimmer(k,x,y){g.save();g.translate(x,y);g.beginPath();g.ellipse(0,8,PW/2,17,0,0,7);g.fillStyle=WHO[k].shirt;g.fill();g.strokeStyle=INK;g.lineWidth=3;g.stroke();g.translate(0,-10);g.scale(.62,.62);head(k);g.restore()}
+ return{_s:()=>({ball,sc,won,me,op}),down(p){tx=p.x},move(p){tx=p.x},up(){tx=null},
+ draw(dt){T+=dt;
+  const d=keys.ArrowLeft?-1:keys.ArrowRight?1:0;if(d)me.x+=d*420*dt;else if(tx!==null)me.x+=Math.max(-600*dt,Math.min(600*dt,tx-me.x));me.x=Math.max(40+PW/2,Math.min(440-PW/2,me.x));
+  const goal=ball.vy<0?ball.x+Math.sin(T*1.7)*38:240;op.x+=Math.max(-190*dt,Math.min(190*dt,goal-op.x));op.x=Math.max(88,Math.min(392,op.x));
+  if(won===null){
+   if(wait>0){wait-=dt;if(wait<=0)serve()}
+   else{ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
+    if(ball.x<58||ball.x>422){ball.x=Math.max(58,Math.min(422,ball.x));ball.vx*=-1;beep(300,.04)}
+    for(const[p,y,s]of[[me,610,1],[op,130,-1]])if(s*ball.vy>0&&s*(ball.y-(y-s*26))>=0&&s*(ball.y-y)<18&&Math.abs(ball.x-p.x)<PW/2+12){
+     ball.vy=-s*Math.min(620,Math.abs(ball.vy)*1.07);ball.vx=(ball.x-p.x)*6+rnd(-30,30);beep(500,.05)}
+    if(ball.y>680)point(1);else if(ball.y<60)point(0)}}
+  else done+=dt;
+  g.fillStyle='#d9c7a8';g.fillRect(0,0,W,H);rr(30,70,420,610,26,'#39a9dc','#fff',8);
+  for(let y=100;y<660;y+=36){g.beginPath();for(let x=44;x<=436;x+=14)g.lineTo(x,y+Math.sin(x/24+y+T*2.4)*5);g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=3;g.stroke()}
+  g.setLineDash([14,12]);line(40,370,440,370,'#fff',5);g.setLineDash([]);
+  text(String(sc[1]),410,335,44,'#fff','center','#14304a');text(String(sc[0]),410,408,44,'#ffd23f','center','#14304a');
+  swimmer(other(save.who),op.x,130);swimmer(save.who,me.x,610);
+  circ(ball.x,ball.y,18,'#fff',INK,2.5);[['#e8413c',0],['#ffd23f',2.1],['#2f7fb5',4.2]].forEach(([c,a])=>{g.beginPath();g.moveTo(ball.x,ball.y);g.arc(ball.x,ball.y,17,a+T*4,a+T*4+1.05);g.fillStyle=c;g.fill()});
+  topbar('Wasserball im Marzili','bis '+WIN);
+  if(wait>0&&won===null&&sc[0]+sc[1]===0)text('Finger ziehen = schwimmen',240,480,20,'#fff','center','#14304a');
+  if(won!==null&&done>.8)panel(won?WHO[other(save.who)].name+' gewinnt!':'Du gewinnst!',[sc[0]+' : '+sc[1],won?'Nächstes Mal klappt’s!':rec?'★ Bester Sieg! ★':'Was für ein Match!'],[['Nochmal',()=>launch('pool')],['Karte',toMap]])}}}
 
 /* ---------- loop ---------- */
 go(titleScene());let last=0;
